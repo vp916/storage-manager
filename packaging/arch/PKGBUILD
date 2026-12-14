@@ -1,0 +1,37 @@
+# Maintainer: vp916
+pkgname=storage-manager-git
+_pkgname=storage-manager
+pkgver=r1.78a89ad
+pkgrel=1
+pkgdesc="See what's filling your disk and clean it safely: caches, venvs, node_modules, AI models, old packages"
+arch=('any')
+url="https://github.com/vp916/storage-manager"
+license=('MIT')
+depends=('python' 'pyside6' 'pacman-contrib' 'polkit' 'glib2')
+optdepends=('uv: clean the uv cache with uv itself'
+            'npm: clean the npm cache with npm itself'
+            'ollama: remove local Ollama models')
+makedepends=('git')
+provides=("$_pkgname")
+conflicts=("$_pkgname")
+source=("git+$url.git")
+sha256sums=('SKIP')
+
+pkgver() {
+  cd "$_pkgname"
+  printf "r%s.%s" "$(git rev-list --count HEAD)" "$(git rev-parse --short HEAD)"
+}
+
+package() {
+  cd "$_pkgname"
+  local lib="$pkgdir/usr/lib/$_pkgname"
+  install -d "$lib" "$pkgdir/usr/bin"
+  cp -r storctl assets system "$lib/"
+  install -Dm755 storctl.py "$lib/storctl.py"
+  python -m compileall -q -d "/usr/lib/$_pkgname/storctl" "$lib/storctl"
+  ln -s "/usr/lib/$_pkgname/storctl.py" "$pkgdir/usr/bin/storctl"
+  sed 's#^Exec=.*#Exec=/usr/bin/storctl gui#' storage-manager.desktop > "$srcdir/storage-manager.desktop"
+  install -Dm644 "$srcdir/storage-manager.desktop" "$pkgdir/usr/share/applications/storage-manager.desktop"
+  install -Dm644 assets/storage-manager.svg "$pkgdir/usr/share/icons/hicolor/scalable/apps/storage-manager.svg"
+  install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+}

@@ -8,7 +8,13 @@ if [ "$1" = "--remove" ]; then
   rm -f "$apps/storage-manager.desktop" "$icons/storage-manager.svg" ~/.local/bin/storctl
   echo "Removed."; exit
 fi
-python3 -c 'import PySide6' 2>/dev/null || { echo "Needs PySide6: sudo pacman -S pyside6"; exit 1; }
+if ! /usr/bin/python3 -c 'import PySide6' 2>/dev/null; then
+  echo "PySide6 is missing. Install it with:"
+  echo "    sudo pacman -S --needed pyside6"
+  echo "then run ./install.sh again."
+  exit 1
+fi
+command -v paccache >/dev/null || echo "Note: install pacman-contrib for package-cache cleanup and Protection: sudo pacman -S pacman-contrib"
 mkdir -p "$apps" "$icons" ~/.local/bin
 cp "$here/assets/storage-manager.svg" "$icons/storage-manager.svg"
 sed "s#^Exec=.*#Exec=/usr/bin/python3 $here/storctl.py gui#" "$here/storage-manager.desktop" > "$apps/storage-manager.desktop"
