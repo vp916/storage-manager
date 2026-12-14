@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Storage Manager
+GenericName=Disk cleanup
+Comment=See what's filling your disk and clean it safely
+Exec=/usr/bin/python3 /path/to/storctl.py gui
+Icon=storage-manager
+Terminal=false
+Categories=System;Utility;
+Keywords=disk;storage;cache;clean;space;

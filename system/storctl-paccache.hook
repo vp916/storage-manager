@@ -1,0 +1,15 @@
+# Installed by Storage Manager (Protection page). Turn it off there, or delete this file.
+# After every install, update or removal: keep the newest 2 versions of each
+# package in /var/cache/pacman/pkg, and drop cached copies of removed packages.
+[Trigger]
+Operation = Install
+Operation = Upgrade
+Operation = Remove
+Type = Package
+Target = *
+
+[Action]
+Description = Keeping the newest 2 versions of each package in the cache...
+When = PostTransaction
+Exec = /bin/sh -c '/usr/bin/paccache -rqk2; /usr/bin/paccache -rquk0'
+Depends = pacman-contrib

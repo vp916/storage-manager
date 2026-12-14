@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.selftest/
+backups/
+*.wav
+*.mp3
+context.md
